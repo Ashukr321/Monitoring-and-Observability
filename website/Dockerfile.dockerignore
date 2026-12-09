@@ -1,0 +1,12 @@
+# Applies to the repo-root build context used by website/Dockerfile
+**/node_modules
+**/.next
+.git
+**/.git
+.claude
+**/.env*
+!**/.env.example
+**/*.pdf
+**/*.log
+**/npm-debug.log*
+**/coverage

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-accent: #e6522c;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+/* cmdk palette */
+[cmdk-overlay] {
+  @apply fixed inset-0 z-50 bg-black/60 backdrop-blur-sm;
+}
+[cmdk-dialog] {
+  @apply fixed top-[12vh] left-1/2 z-50 w-[92vw] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900;
+}
+[cmdk-input] {
+  @apply w-full border-b border-zinc-200 bg-transparent px-4 py-3.5 text-sm outline-none placeholder:text-zinc-500 dark:border-zinc-800;
+}
+[cmdk-list] {
+  @apply max-h-[60vh] overflow-y-auto p-2;
+}
+[cmdk-group-heading] {
+  @apply px-2 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase;
+}
+[cmdk-item] {
+  @apply flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm;
+}
+[cmdk-item][data-selected="true"] {
+  @apply bg-zinc-100 dark:bg-zinc-800;
+}
+[cmdk-empty] {
+  @apply py-8 text-center text-sm text-zinc-500;
+}
